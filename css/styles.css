@@ -1,0 +1,149 @@
+/* Montando o meu Natal — Custom Styles */
+
+:root {
+  --pinheiro: #1B4332;
+  --pinheiro-light: #2D6A4F;
+  --vermelho: #9B2226;
+  --vermelho-light: #AE2012;
+  --creme: #FDF8F5;
+  --creme-dark: #F3E9E2;
+  --dourado: #D4A373;
+  --dourado-dark: #B07D4F;
+}
+
+html {
+  background-color: var(--creme);
+  color: #1F2937;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--creme);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Subtle paper grain background for notebook feel */
+.bg-caderno {
+  background-color: var(--creme);
+  background-image:
+    radial-gradient(rgba(212, 163, 115, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Safe area padding for iOS notch / home indicator */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* View transition */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: fadeSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Access gate error shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.34s ease-in-out;
+}
+
+/* Bottom Navigation active indicator */
+.nav-btn {
+  position: relative;
+  transition: color 0.18s ease, transform 0.12s ease;
+}
+
+.nav-btn:active {
+  transform: scale(0.94);
+}
+
+.nav-btn[aria-current="page"] {
+  color: var(--pinheiro);
+}
+
+.nav-btn[aria-current="page"] .nav-icon-wrap {
+  background-color: rgba(27, 67, 50, 0.11);
+  color: var(--pinheiro);
+}
+
+.nav-btn[aria-current="page"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  border-radius: 0 0 9999px 9999px;
+  background-color: var(--pinheiro);
+}
+
+/* Toast animations */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.96);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.toast-exit {
+  animation: toastOut 0.2s ease-in forwards;
+}
+
+/* Hide scrollbars on horizontal chip lists */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom checkbox accent */
+input[type="checkbox"] {
+  accent-color: var(--pinheiro);
+}

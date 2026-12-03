@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B4332"/>
+      <stop offset="100%" stop-color="#123023"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="256" y1="72" x2="256" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D0A4"/>
+      <stop offset="100%" stop-color="#D4A373"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="20" y="20" width="472" height="472" rx="94" stroke="#D4A373" stroke-opacity="0.32" stroke-width="3"/>
+
+  <!-- Subtle sparkles -->
+  <circle cx="122" cy="142" r="4" fill="#D4A373" fill-opacity="0.7"/>
+  <circle cx="390" cy="158" r="5" fill="#D4A373" fill-opacity="0.65"/>
+  <circle cx="104" cy="286" r="3.5" fill="#FDF8F5" fill-opacity="0.45"/>
+  <circle cx="408" cy="276" r="3.5" fill="#FDF8F5" fill-opacity="0.45"/>
+
+  <!-- Top Star -->
+  <path d="M256 76L269.5 113.5L309 115L278 139.5L288.5 177L256 155.5L223.5 177L234 139.5L203 115L242.5 113.5L256 76Z" fill="url(#gold)"/>
+
+  <!-- Pine Tree Tiers -->
+  <path d="M256 168L326 244H186L256 168Z" fill="#2D6A4F"/>
+  <path d="M256 212L354 316H158L256 212Z" fill="#2D6A4F"/>
+  <path d="M256 268L380 392H132L256 268Z" fill="#2D6A4F"/>
+
+  <!-- Soft Cream Snow/Garland Highlight -->
+  <path d="M210 244C236 254 276 254 302 244" stroke="#FDF8F5" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round"/>
+  <path d="M182 316C222 332 290 332 330 316" stroke="#D4A373" stroke-opacity="0.85" stroke-width="6" stroke-linecap="round"/>
+  <path d="M158 392C212 406 300 406 354 392" stroke="#FDF8F5" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Ornaments -->
+  <circle cx="238" cy="232" r="9" fill="#9B2226"/>
+  <circle cx="282" cy="282" r="10" fill="#D4A373"/>
+  <circle cx="222" cy="306" r="9" fill="#FDF8F5"/>
+  <circle cx="268" cy="350" r="11" fill="#9B2226"/>
+  <circle cx="204" cy="366" r="9" fill="#D4A373"/>
+  <circle cx="314" cy="364" r="9" fill="#FDF8F5"/>
+
+  <!-- Trunk -->
+  <rect x="234" y="392" width="44" height="48" rx="8" fill="#B07D4F"/>
+</svg>

@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pack de Tags e Cartões de Natal para Imprimir em Casa — Montando o meu Natal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pinheiro: #1B4332;
+      --pinheiro-light: #2D6A4F;
+      --vermelho: #9B2226;
+      --vermelho-light: #AE2012;
+      --creme: #FDF8F5;
+      --creme-dark: #F3E9E2;
+      --dourado: #D4A373;
+      --dourado-dark: #B07D4F;
+      --texto: #232323;
+      --muted: #6B6560;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E9DFD6;
+      color: var(--texto);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    /* ===== Barra Superior (Tela Apenas) ===== */
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--pinheiro);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--dourado);
+      box-shadow: 0 4px 18px rgba(27, 67, 50, 0.25);
+    }
+
+    .control-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .control-title h1 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .control-title p {
+      margin: 3px 0 0;
+      font-size: 0.78rem;
+      color: #E2EFE8;
+    }
+
+    .control-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-print {
+      appearance: none;
+      border: none;
+      background: var(--dourado);
+      color: #1B2A22;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: #E0B488;
+      transform: translateY(-1px);
+    }
+
+    .btn-print:active {
+      transform: translateY(0);
+    }
+
+    .tips-banner {
+      max-width: 210mm;
+      margin: 16px auto 0;
+      padding: 12px 16px;
+      background: var(--creme);
+      border: 1px solid var(--dourado);
+      border-left: 4px solid var(--vermelho);
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--texto);
+    }
+
+    .tips-banner strong {
+      color: var(--pinheiro);
+    }
+
+    /* ===== Folhas A4 ===== */
+    .pages-wrapper {
+      padding: 16px 12px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      padding: 10mm;
+      background: #FFFFFF;
+      box-shadow: 0 10px 30px rgba(27, 67, 50, 0.15);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--creme-dark);
+      padding-bottom: 3mm;
+      margin-bottom: 4mm;
+    }
+
+    .sheet-header h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 13pt;
+      color: var(--pinheiro);
+    }
+
+    .sheet-header span {
+      font-size: 8pt;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 2.5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      color: var(--muted);
+    }
+
+    /* ===== PÁGINA 1: 8 TAGS DE/PARA ===== */
+    .tags-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 4mm;
+      flex: 1;
+    }
+
+    .gift-tag {
+      border: 1.2pt dashed var(--dourado-dark);
+      border-radius: 5mm;
+      background: var(--creme);
+      padding: 3.5mm 5mm 4mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gift-tag::before {
+      content: '';
+      position: absolute;
+      inset: 2mm;
+      border: 0.6pt solid rgba(212, 163, 115, 0.55);
+      border-radius: 3.5mm;
+      pointer-events: none;
+    }
+
+    .tag-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hole-punch {
+      width: 5.5mm;
+      height: 5.5mm;
+      border-radius: 50%;
+      border: 1pt dashed var(--pinheiro);
+      background: #FFFFFF;
+      margin: 0 auto 1.5mm;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag-phrase {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--pinheiro);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .tag-sub {
+      font-size: 7.5pt;
+      color: var(--vermelho);
+      font-weight: 600;
+      margin: 1mm 0 0;
+    }
+
+    .tag-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+      margin-top: 2.5mm;
+      position: relative;
+      z-index: 1;
+    }
+
+    .field-line {
+      display: flex;
+      align-items: flex-end;
+      gap: 2mm;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--pinheiro);
+    }
+
+    .field-line .line {
+      flex: 1;
+      border-bottom: 0.9pt dotted var(--dourado-dark);
+      height: 4.5mm;
+    }
+
+    /* ===== PÁGINA 2: 8 PLAQUINHAS DOBRÁVEIS (6 PRATOS + 2 EDITÁVEIS) ===== */
+    .tent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 3.5mm;
+      flex: 1;
+    }
+
+    .tent-card {
+      border: 1pt dashed var(--dourado-dark);
+      border-radius: 3mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .tent-back {
+      flex: 1;
+      background: var(--creme);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(180deg);
+      padding: 2mm 4mm;
+      text-align: center;
+    }
+
+    .tent-back-label {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 9pt;
+      color: var(--pinheiro);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .tent-back-mini {
+      font-size: 6.5pt;
+      color: var(--dourado-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 0.8mm;
+    }
+
+    .fold-divider {
+      border-top: 0.9pt dashed var(--vermelho);
+      position: relative;
+      text-align: center;
+      height: 0;
+    }
+
+    .fold-divider span {
+      position: relative;
+      top: -2.2mm;
+      background: #FFFFFF;
+      padding: 0 2.5mm;
+      font-size: 6pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--vermelho);
+      text-transform: uppercase;
+    }
+
+    .tent-front {
+      flex: 1;
+      background: #FFFFFF;
+      padding: 3mm 4mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .tent-front::before {
+      content: '';
+      position: absolute;
+      inset: 1.8mm;
+      border: 0.7pt solid var(--dourado);
+      border-radius: 2mm;
+      pointer-events: none;
+    }
+
+    .tent-kicker {
+      font-size: 6.5pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vermelho);
+      margin-bottom: 1mm;
+    }
+
+    .tent-dish {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--pinheiro);
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .tent-editable {
+      min-width: 62mm;
+      min-height: 6.5mm;
+      border-bottom: 1pt dotted var(--dourado-dark);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--pinheiro);
+      outline: none;
+      padding: 0.5mm 2mm;
+    }
+
+    .tent-editable:empty::before {
+      content: attr(data-placeholder);
+      color: #B9AFA6;
+      font-size: 8.5pt;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    /* ===== PÁGINA 3: 6 MARCADORES DE LUGAR ===== */
+    .place-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 4.5mm;
+      flex: 1;
+    }
+
+    .place-card {
+      border: 1pt dashed var(--dourado-dark);
+      border-radius: 4mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--creme);
+    }
+
+    .place-back {
+      flex: 1;
+      background: var(--pinheiro);
+      color: var(--creme);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(180deg);
+      padding: 3mm;
+      text-align: center;
+    }
+
+    .place-back p {
+      margin: 1.5mm 0 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 10pt;
+      color: var(--dourado);
+    }
+
+    .place-front {
+      flex: 1.15;
+      background: var(--creme);
+      padding: 4mm 6mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .place-front::before {
+      content: '';
+      position: absolute;
+      inset: 2.2mm;
+      border: 0.8pt solid var(--dourado);
+      border-radius: 2.5mm;
+      pointer-events: none;
+    }
+
+    .place-name-line {
+      width: 100%;
+      min-height: 9mm;
+      border-bottom: 1pt dotted var(--pinheiro);
+      margin: 2mm 0 2.5mm;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--pinheiro);
+      outline: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 1mm;
+    }
+
+    .place-name-line:empty::before {
+      content: 'Nome do convidado';
+      color: #C3B8AE;
+      font-size: 8.5pt;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .place-welcome {
+      margin: 0;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--vermelho);
+      letter-spacing: 0.02em;
+    }
+
+    /* ===== PÁGINA 4: 2 CARTÕES DE NATAL DOBRÁVEIS ===== */
+    .cards-stack {
+      display: grid;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 5mm;
+      flex: 1;
+    }
+
+    .greeting-card {
+      border: 1.2pt dashed var(--dourado-dark);
+      border-radius: 4mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      background: var(--creme);
+      position: relative;
+    }
+
+    .card-verso {
+      padding: 7mm 7mm 6mm;
+      background: #FFFFFF;
+      border-right: 1pt dashed var(--vermelho);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .card-fold-badge {
+      position: absolute;
+      top: 50%;
+      right: -1px;
+      transform: translate(50%, -50%) rotate(-90deg);
+      background: #FFFFFF;
+      padding: 0 2.5mm;
+      font-size: 6pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--vermelho);
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .verso-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 10.5pt;
+      color: var(--pinheiro);
+      margin: 0 0 3mm;
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .dedication-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6.2mm;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .dedication-line {
+      border-bottom: 0.8pt dotted var(--dourado-dark);
+      height: 3mm;
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+
+    .verso-sign {
+      display: flex;
+      align-items: flex-end;
+      gap: 2mm;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--pinheiro);
+      margin-top: 4mm;
+    }
+
+    .verso-sign .line {
+      flex: 1;
+      border-bottom: 0.8pt dotted var(--dourado-dark);
+      height: 4mm;
+    }
+
+    .card-front {
+      padding: 7mm;
+      background: var(--creme);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .card-front.theme-pinheiro {
+      background: var(--pinheiro);
+      color: var(--creme);
+    }
+
+    .card-front::before {
+      content: '';
+      position: absolute;
+      inset: 3.5mm;
+      border: 1pt solid var(--dourado);
+      border-radius: 2.5mm;
+      pointer-events: none;
+    }
+
+    .card-front::after {
+      content: '';
+      position: absolute;
+      inset: 5mm;
+      border: 0.4pt solid rgba(212, 163, 115, 0.55);
+      border-radius: 1.5mm;
+      pointer-events: none;
+    }
+
+    .card-front h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22pt;
+      font-weight: 700;
+      margin: 3mm 0 2mm;
+      line-height: 1.1;
+      color: var(--pinheiro);
+    }
+
+    .card-front.theme-pinheiro h3 {
+      color: #FFFFFF;
+    }
+
+    .card-front p {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      margin: 0;
+      max-width: 68mm;
+      color: var(--vermelho);
+    }
+
+    .card-front.theme-pinheiro p {
+      color: var(--dourado);
+    }
+
+    .card-front .mini-ornament {
+      margin-top: 3.5mm;
+      font-size: 7.5pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dourado-dark);
+      font-weight: 700;
+    }
+
+    .card-front.theme-pinheiro .mini-ornament {
+      color: #CFE2D7;
+    }
+
+    /* ===== Regras de Impressão A4 ===== */
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+      }
+
+      .print\:hidden,
+      .control-bar,
+      .tips-banner {
+        display: none !important;
+      }
+
+      .pages-wrapper {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+
+      .sheet {
+        width: 190mm;
+        height: 277mm;
+        padding: 0;
+        margin: 0;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .sheet:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .tent-editable:empty::before,
+      .place-name-line:empty::before {
+        content: '' !important;
+      }
+    }
+
+    @media screen and (max-width: 860px) {
+      .pages-wrapper {
+        overflow-x: auto;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Controle Superior (oculta na impressão) -->
+  <header class="control-bar print:hidden">
+    <div class="control-inner">
+      <div class="control-title">
+        <h1>🎄 Pack de Tags e Cartões de Natal para Imprimir</h1>
+        <p>4 páginas A4 prontas para recortar • Montando o meu Natal</p>
+      </div>
+      <div class="control-actions">
+        <button type="button" class="btn-print" onclick="window.print()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir / Salvar como PDF (A4)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tips-banner print:hidden">
+    <strong>💡 Dica para ficar com cara de papelaria:</strong>
+    Imprima em papel <strong>sulfite 120g/180g</strong>, <strong>offset 180g</strong> ou <strong>papel foto fosco</strong> (mas também funciona perfeitamente em sulfite comum!). Na janela de impressão, selecione tamanho <strong>A4</strong> e marque a opção <strong>"Gráficos de segundo plano"</strong> para manter as cores natalinas. Você pode clicar nas plaquinhas em branco e nos marcadores de lugar para digitar nomes antes de imprimir, ou deixar em branco para escrever à mão.
+  </div>
+
+  <main class="pages-wrapper">
+
+    <!-- ==================== PÁGINA 1: 8 TAGS DE / PARA ==================== -->
+    <section class="sheet" aria-label="Página 1: 8 Tags De e Para para Presentes">
+      <div class="sheet-header">
+        <h2>Tags "De / Para" para Presentes</h2>
+        <span>Página 1 de 4 • Recorte no pontilhado e fure no círculo</span>
+      </div>
+
+      <div class="tags-grid">
+        <!-- Tag 1: Pinheiro -->
+        <article class="gift-tag">
+          <div class="hole-punch" title="Furo para fita"></div>
+          <div class="tag-top">
+            <div>
+              <p class="tag-phrase">Feliz Natal!</p>
+              <p class="tag-sub">Feito com carinho para você</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <polygon points="20,5 11,17 29,17" fill="#2D6A4F"/>
+              <polygon points="20,12 9,25 31,25" fill="#1B4332"/>
+              <polygon points="20,19 7,32 33,32" fill="#2D6A4F"/>
+              <rect x="18" y="32" width="4" height="5" rx="1" fill="#B07D4F"/>
+              <circle cx="20" cy="4.5" r="2.2" fill="#D4A373"/>
+            </svg>
+          </div>
+          <div class="tag-fields">
+            <div class="field-line"><span>De:</span><span class="line"></span></div>
+            <div class="field-line"><span>Para:</span><span class="line"></span></div>
+          </div>
+        </article>
+
+        <!-- Tag 2: Estrela -->
+        <article class="gift-tag">
+          <div class="hole-punch" title="Furo para fita"></div>
+          <div class="tag-top">
+            <div>
+              <p class="tag-phrase">Boas Festas!</p>
+              <p class="tag-sub">Que sua noite brilhe muito</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L23.5 14.2L34 15L25.8 21.6L28.4 32L20 26.2L11.6 32L14.2 21.6L6 15L16.5 14.2L20 4Z" fill="#D4A373" stroke="#B07D4F" stroke-width="1.2"/>
+              <circle cx="20" cy="19" r="3" fill="#FDF8F5"/>
+            </svg>
+          </div>
+          <div class="tag-fields">
+            <div class="field-line"><span>De:</span><span class="line"></span></div>
+            <div class="field-line"><span>Para:</span><span class="line"></span></div>
+          </div>
+        </article>
+
+        <!-- Tag 3: Azevinho -->
+        <article class="gift-tag">
+          <div class="hole-punch" title="Furo para fita"></div>
+          <div class="tag-top">
+            <div>
+              <p class="tag-phrase">Com Amor e Gratidão</p>
+              <p class="tag-sub">Um abraço em forma de presente</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 20C14 14 7 15 6 21C11 22 14 26 20 20Z" fill="#1B4332"/>
+              <path d="M20 20C26 14 33 15 34 21C29 22 26 26 20 20Z" fill="#2D6A4F"/>
+              <path d="M20 20C17 12 18 7 20 5C22 7 23 12 20 20Z" fill="#2D6A4F"/>
+              <circle cx="20" cy="21" r="3" fill="#9B2226"/>
+              <circle cx="16.5" cy="24" r="2.6" fill="#AE2012"/>
+              <circle cx="23.5" cy="24" r="2.6" fill="#9B2226"/>
+            </svg>
+          </div>
+          <div class="tag-fields">
+            <div class="field-line"><span>De:</span><span class="line"></span></div>
+            <div class="field-line"><span>Para:</span><span class="line"></span></div>
+          </div>
+        </article>
+
+        <!-- Tag 4: Floco de Neve -->
+        <article class="gift-tag">
+          <div class="hole-punch" title="Furo para fita"></div>
+          <div class="tag-top">
+            <div>
+              <p class="tag-phrase">Paz &amp; Alegria</p>
+              <p class="tag-sub">Pequeno gesto, grande carinho</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <g stroke="#1B4332" stroke-width="1.8" stroke-linecap="round">
+                <line x1="20" y1="6" x2="20" y2="34"/>
+                <line x1="6" y1="20" x2="34" y2="20"/>
+                <line x1="10" y1="10" x2="30" y2="30"/>
+                <line x1="30" y1="10" x2="10" y2="30"/>
+                <path d="M17 9L20 12L23 9M17 31L20 28L23 31M9 17L12 20L9 23M31 17L28 20L31 23"/>
+              </g>
+              <circle cx="20" cy="20" r="3" fill="#D4A373"/>
+            </svg>
+          </div>
+          <div class="tag-fields">
+            <div class="field-line"><span>De:</span><span class="line"></span></div>
+            <div class="field-line"><span>Para:</span><span class="line"></span></div>
+          </div>
+        </article>
+
+        <!-- Tag 5: Estrela -->
+        <article class="gift-tag">
+          <div class="hole-punch" title="Furo para fita"></div>
+          <div class="tag-top">
+            <div>
+              <p class="tag-phrase">Noite Feliz!</p>
+              <p class="tag-sub">Escolhido pensando em você</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L23.5 14.2L34 15L25.8 21.6L28.4 32L20 26.2L11.6 32L14.2 21.6L6 15L16.5 14.2L20 4Z" fill="#9B2226"/>
+              <circle cx="20" cy="19" r="3" fill="#D4A373"/>
+            </svg>
+          </div>
+          <div class="tag-fields">
+            <div class="field-line"><span>De:</span><span class="line"></span></div>
+            <div class="field-line"><span>Para:</span><span class="line"></span></div>
+          </div>
+        </article>
+
+        <!-- Tag 6: Pinheiro -->
+        <article class="gift-tag">
+          <div class="hole-punch" title="Furo para fita"></div>
+          <div class="tag-top">
+            <div>
+              <p class="tag-phrase">Natal em Família</p>
+              <p class="tag-sub">Obrigado por fazer parte do meu ano</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <polygon points="20,6 11,18 29,18" fill="#1B4332"/>
+              <polygon points="20,13 8,26 32,26" fill="#2D6A4F"/>
+              <polygon points="20,20 6,33 34,33" fill="#1B4332"/>
+              <rect x="18" y="33" width="4" height="4" rx="1" fill="#D4A373"/>
+              <circle cx="17" cy="22" r="1.8" fill="#9B2226"/>
+              <circle cx="24" cy="27" r="1.8" fill="#D4A373"/>
+            </svg>
+          </div>
+          <div class="tag-fields">
+            <div class="field-line"><span>De:</span><span class="line"></span></div>
+            <div class="field-line"><span>Para:</span><span class="line"></span></div>
+          </div>
+        </article>
+
+        <!-- Tag 7: Floco -->
+        <article class="gift-tag">
+          <div class="hole-punch" title="Furo para fita"></div>
+          <div class="tag-top">
+            <div>
+              <p class="tag-phrase">Para Alegrar seu Dia</p>
+              <p class="tag-sub">Abra com um sorriso!</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <g stroke="#B07D4F" stroke-width="1.8" stroke-linecap="round">
+                <line x1="20" y1="6" x2="20" y2="34"/>
+                <line x1="6" y1="20" x2="34" y2="20"/>
+                <line x1="10" y1="10" x2="30" y2="30"/>
+                <line x1="30" y1="10" x2="10" y2="30"/>
+              </g>
+              <circle cx="20" cy="20" r="3.5" fill="#9B2226"/>
+            </svg>
+          </div>
+          <div class="tag-fields">
+            <div class="field-line"><span>De:</span><span class="line"></span></div>
+            <div class="field-line"><span>Para:</span><span class="line"></span></div>
+          </div>
+        </article>
+
+        <!-- Tag 8: Azevinho -->
+        <article class="gift-tag">
+          <div class="hole-punch" title="Furo para fita"></div>
+          <div class="tag-top">
+            <div>
+              <p class="tag-phrase">Feliz Natal!</p>
+              <p class="tag-sub">Que nunca falte amor e saúde</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 20C14 14 7 15 6 21C11 22 14 26 20 20Z" fill="#2D6A4F"/>
+              <path d="M20 20C26 14 33 15 34 21C29 22 26 26 20 20Z" fill="#1B4332"/>
+              <circle cx="20" cy="21" r="3" fill="#9B2226"/>
+              <circle cx="16.5" cy="24" r="2.6" fill="#9B2226"/>
+              <circle cx="23.5" cy="24" r="2.6" fill="#AE2012"/>
+            </svg>
+          </div>
+          <div class="tag-fields">
+            <div class="field-line"><span>De:</span><span class="line"></span></div>
+            <div class="field-line"><span>Para:</span><span class="line"></span></div>
+          </div>
+        </article>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>Montando o meu Natal • Pack de Impressão Caseira</span>
+        <span>✂️ Recorte na linha externa pontilhada</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PÁGINA 2: 6 PLAQUINHAS DE MESA + 2 EM BRANCO ==================== -->
+    <section class="sheet" aria-label="Página 2: Plaquinhas de Mesa Dobráveis para a Ceia">
+      <div class="sheet-header">
+        <h2>Plaquinhas de Mesa Dobráveis para a Ceia</h2>
+        <span>Página 2 de 4 • 6 pratos do app + 2 em branco editáveis</span>
+      </div>
+
+      <div class="tent-grid">
+        <!-- 1. Salpicão Cremoso -->
+        <article class="tent-card">
+          <div class="tent-back">
+            <span class="tent-back-label">Ceia de Natal</span>
+            <span class="tent-back-mini">★ Bom Apetite ★</span>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="tent-front">
+            <span class="tent-kicker">✦ Ceia da Família ✦</span>
+            <h3 class="tent-dish">Salpicão Cremoso</h3>
+          </div>
+        </article>
+
+        <!-- 2. Arroz de Forno -->
+        <article class="tent-card">
+          <div class="tent-back">
+            <span class="tent-back-label">Ceia de Natal</span>
+            <span class="tent-back-mini">★ Bom Apetite ★</span>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="tent-front">
+            <span class="tent-kicker">✦ Ceia da Família ✦</span>
+            <h3 class="tent-dish">Arroz de Forno</h3>
+          </div>
+        </article>
+
+        <!-- 3. Farofa Crocante -->
+        <article class="tent-card">
+          <div class="tent-back">
+            <span class="tent-back-label">Ceia de Natal</span>
+            <span class="tent-back-mini">★ Bom Apetite ★</span>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="tent-front">
+            <span class="tent-kicker">✦ Ceia da Família ✦</span>
+            <h3 class="tent-dish">Farofa Crocante</h3>
+          </div>
+        </article>
+
+        <!-- 4. Assado Natalino -->
+        <article class="tent-card">
+          <div class="tent-back">
+            <span class="tent-back-label">Ceia de Natal</span>
+            <span class="tent-back-mini">★ Bom Apetite ★</span>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="tent-front">
+            <span class="tent-kicker">✦ Prato Principal ✦</span>
+            <h3 class="tent-dish">Assado Natalino</h3>
+          </div>
+        </article>
+
+        <!-- 5. Pavê da Família -->
+        <article class="tent-card">
+          <div class="tent-back">
+            <span class="tent-back-label">Sobremesa de Natal</span>
+            <span class="tent-back-mini">★ Feito com Amor ★</span>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="tent-front">
+            <span class="tent-kicker">✦ Sobremesa ✦</span>
+            <h3 class="tent-dish">Pavê da Família</h3>
+          </div>
+        </article>
+
+        <!-- 6. Rabanada Dourada -->
+        <article class="tent-card">
+          <div class="tent-back">
+            <span class="tent-back-label">Sobremesa de Natal</span>
+            <span class="tent-back-mini">★ Feito com Amor ★</span>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="tent-front">
+            <span class="tent-kicker">✦ Sobremesa ✦</span>
+            <h3 class="tent-dish">Rabanada Dourada</h3>
+          </div>
+        </article>
+
+        <!-- 7. Plaquinha em branco editável 1 -->
+        <article class="tent-card">
+          <div class="tent-back">
+            <span class="tent-back-label">Ceia de Natal</span>
+            <span class="tent-back-mini">★ Especial da Casa ★</span>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="tent-front">
+            <span class="tent-kicker">✦ Prato da Casa ✦</span>
+            <div class="tent-editable" contenteditable="true" data-placeholder="Clique para digitar ou escreva à mão"></div>
+          </div>
+        </article>
+
+        <!-- 8. Plaquinha em branco editável 2 -->
+        <article class="tent-card">
+          <div class="tent-back">
+            <span class="tent-back-label">Ceia de Natal</span>
+            <span class="tent-back-mini">★ Especial da Casa ★</span>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="tent-front">
+            <span class="tent-kicker">✦ Prato da Casa ✦</span>
+            <div class="tent-editable" contenteditable="true" data-placeholder="Clique para digitar ou escreva à mão"></div>
+          </div>
+        </article>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>Montando o meu Natal • Pack de Impressão Caseira</span>
+        <span>✂️ Recorte ao redor e dobre ao meio na linha vermelha</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PÁGINA 3: 6 MARCADORES DE LUGAR ==================== -->
+    <section class="sheet" aria-label="Página 3: 6 Marcadores de Lugar para a Mesa">
+      <div class="sheet-header">
+        <h2>Marcadores de Lugar para a Mesa</h2>
+        <span>Página 3 de 4 • Dobre ao meio e apoie sobre cada prato</span>
+      </div>
+
+      <div class="place-grid">
+        <!-- Marcador 1 -->
+        <article class="place-card">
+          <div class="place-back">
+            <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L23.5 14.2L34 15L25.8 21.6L28.4 32L20 26.2L11.6 32L14.2 21.6L6 15L16.5 14.2L20 4Z" fill="#D4A373"/>
+            </svg>
+            <p>Feliz Natal!</p>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="place-front">
+            <svg width="26" height="22" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+              <path d="M20 16C14 10 7 11 6 17C11 18 14 22 20 16Z" fill="#1B4332"/>
+              <path d="M20 16C26 10 33 11 34 17C29 18 26 22 20 16Z" fill="#2D6A4F"/>
+              <circle cx="20" cy="17" r="2.8" fill="#9B2226"/>
+              <circle cx="16.5" cy="20" r="2.3" fill="#AE2012"/>
+              <circle cx="23.5" cy="20" r="2.3" fill="#9B2226"/>
+            </svg>
+            <div class="place-name-line" contenteditable="true"></div>
+            <p class="place-welcome">Que bom ter você aqui!</p>
+          </div>
+        </article>
+
+        <!-- Marcador 2 -->
+        <article class="place-card">
+          <div class="place-back">
+            <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L23.5 14.2L34 15L25.8 21.6L28.4 32L20 26.2L11.6 32L14.2 21.6L6 15L16.5 14.2L20 4Z" fill="#D4A373"/>
+            </svg>
+            <p>Feliz Natal!</p>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="place-front">
+            <svg width="26" height="22" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+              <path d="M20 16C14 10 7 11 6 17C11 18 14 22 20 16Z" fill="#1B4332"/>
+              <path d="M20 16C26 10 33 11 34 17C29 18 26 22 20 16Z" fill="#2D6A4F"/>
+              <circle cx="20" cy="17" r="2.8" fill="#9B2226"/>
+              <circle cx="16.5" cy="20" r="2.3" fill="#AE2012"/>
+              <circle cx="23.5" cy="20" r="2.3" fill="#9B2226"/>
+            </svg>
+            <div class="place-name-line" contenteditable="true"></div>
+            <p class="place-welcome">Que bom ter você aqui!</p>
+          </div>
+        </article>
+
+        <!-- Marcador 3 -->
+        <article class="place-card">
+          <div class="place-back">
+            <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L23.5 14.2L34 15L25.8 21.6L28.4 32L20 26.2L11.6 32L14.2 21.6L6 15L16.5 14.2L20 4Z" fill="#D4A373"/>
+            </svg>
+            <p>Feliz Natal!</p>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="place-front">
+            <svg width="26" height="22" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+              <path d="M20 16C14 10 7 11 6 17C11 18 14 22 20 16Z" fill="#1B4332"/>
+              <path d="M20 16C26 10 33 11 34 17C29 18 26 22 20 16Z" fill="#2D6A4F"/>
+              <circle cx="20" cy="17" r="2.8" fill="#9B2226"/>
+              <circle cx="16.5" cy="20" r="2.3" fill="#AE2012"/>
+              <circle cx="23.5" cy="20" r="2.3" fill="#9B2226"/>
+            </svg>
+            <div class="place-name-line" contenteditable="true"></div>
+            <p class="place-welcome">Que bom ter você aqui!</p>
+          </div>
+        </article>
+
+        <!-- Marcador 4 -->
+        <article class="place-card">
+          <div class="place-back">
+            <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L23.5 14.2L34 15L25.8 21.6L28.4 32L20 26.2L11.6 32L14.2 21.6L6 15L16.5 14.2L20 4Z" fill="#D4A373"/>
+            </svg>
+            <p>Feliz Natal!</p>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="place-front">
+            <svg width="26" height="22" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+              <path d="M20 16C14 10 7 11 6 17C11 18 14 22 20 16Z" fill="#1B4332"/>
+              <path d="M20 16C26 10 33 11 34 17C29 18 26 22 20 16Z" fill="#2D6A4F"/>
+              <circle cx="20" cy="17" r="2.8" fill="#9B2226"/>
+              <circle cx="16.5" cy="20" r="2.3" fill="#AE2012"/>
+              <circle cx="23.5" cy="20" r="2.3" fill="#9B2226"/>
+            </svg>
+            <div class="place-name-line" contenteditable="true"></div>
+            <p class="place-welcome">Que bom ter você aqui!</p>
+          </div>
+        </article>
+
+        <!-- Marcador 5 -->
+        <article class="place-card">
+          <div class="place-back">
+            <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L23.5 14.2L34 15L25.8 21.6L28.4 32L20 26.2L11.6 32L14.2 21.6L6 15L16.5 14.2L20 4Z" fill="#D4A373"/>
+            </svg>
+            <p>Feliz Natal!</p>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="place-front">
+            <svg width="26" height="22" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+              <path d="M20 16C14 10 7 11 6 17C11 18 14 22 20 16Z" fill="#1B4332"/>
+              <path d="M20 16C26 10 33 11 34 17C29 18 26 22 20 16Z" fill="#2D6A4F"/>
+              <circle cx="20" cy="17" r="2.8" fill="#9B2226"/>
+              <circle cx="16.5" cy="20" r="2.3" fill="#AE2012"/>
+              <circle cx="23.5" cy="20" r="2.3" fill="#9B2226"/>
+            </svg>
+            <div class="place-name-line" contenteditable="true"></div>
+            <p class="place-welcome">Que bom ter você aqui!</p>
+          </div>
+        </article>
+
+        <!-- Marcador 6 -->
+        <article class="place-card">
+          <div class="place-back">
+            <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4L23.5 14.2L34 15L25.8 21.6L28.4 32L20 26.2L11.6 32L14.2 21.6L6 15L16.5 14.2L20 4Z" fill="#D4A373"/>
+            </svg>
+            <p>Feliz Natal!</p>
+          </div>
+          <div class="fold-divider"><span>Dobre aqui</span></div>
+          <div class="place-front">
+            <svg width="26" height="22" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+              <path d="M20 16C14 10 7 11 6 17C11 18 14 22 20 16Z" fill="#1B4332"/>
+              <path d="M20 16C26 10 33 11 34 17C29 18 26 22 20 16Z" fill="#2D6A4F"/>
+              <circle cx="20" cy="17" r="2.8" fill="#9B2226"/>
+              <circle cx="16.5" cy="20" r="2.3" fill="#AE2012"/>
+              <circle cx="23.5" cy="20" r="2.3" fill="#9B2226"/>
+            </svg>
+            <div class="place-name-line" contenteditable="true"></div>
+            <p class="place-welcome">Que bom ter você aqui!</p>
+          </div>
+        </article>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>Montando o meu Natal • Pack de Impressão Caseira</span>
+        <span>💡 Imprima esta página quantas vezes precisar para todos os convidados</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PÁGINA 4: 2 CARTÕES DE NATAL DOBRÁVEIS ==================== -->
+    <section class="sheet" aria-label="Página 4: 2 Cartões de Natal Dobráveis">
+      <div class="sheet-header">
+        <h2>Cartões de Natal Dobráveis</h2>
+        <span>Página 4 de 4 • Recorte e dobre ao meio na vertical</span>
+      </div>
+
+      <div class="cards-stack">
+        <!-- Cartão 1: Tema Creme Clássico -->
+        <article class="greeting-card">
+          <div class="card-verso">
+            <span class="card-fold-badge">Dobre aqui</span>
+            <div>
+              <h4 class="verso-title">
+                <span>Para alguém especial</span>
+              </h4>
+            </div>
+            <div class="dedication-lines">
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+            </div>
+            <div class="verso-sign">
+              <span>Com carinho,</span>
+              <span class="line"></span>
+            </div>
+          </div>
+
+          <div class="card-front">
+            <svg width="68" height="68" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <circle cx="40" cy="42" r="24" stroke="#1B4332" stroke-width="5" stroke-dasharray="6 4"/>
+              <circle cx="40" cy="42" r="19" stroke="#2D6A4F" stroke-width="2.5"/>
+              <circle cx="23" cy="30" r="3" fill="#9B2226"/>
+              <circle cx="57" cy="30" r="3" fill="#9B2226"/>
+              <circle cx="21" cy="50" r="2.8" fill="#D4A373"/>
+              <circle cx="59" cy="50" r="2.8" fill="#D4A373"/>
+              <circle cx="40" cy="66" r="3" fill="#9B2226"/>
+              <path d="M40 16C34 10 27 11 28 17C29 21 35 20 40 17Z" fill="#9B2226"/>
+              <path d="M40 16C46 10 53 11 52 17C51 21 45 20 40 17Z" fill="#AE2012"/>
+              <circle cx="40" cy="17" r="3" fill="#D4A373"/>
+              <path d="M40 30L42.2 36.4L49 36.9L43.8 41.2L45.4 47.8L40 44.1L34.6 47.8L36.2 41.2L31 36.9L37.8 36.4L40 30Z" fill="#D4A373"/>
+            </svg>
+            <h3>Feliz Natal!</h3>
+            <p>Que nunca falte amor, saúde e mesa cheia.</p>
+            <span class="mini-ornament">★ Boas Festas ★</span>
+          </div>
+        </article>
+
+        <!-- Cartão 2: Tema Pinheiro Elegante -->
+        <article class="greeting-card">
+          <div class="card-verso">
+            <span class="card-fold-badge">Dobre aqui</span>
+            <div>
+              <h4 class="verso-title">
+                <span>Com votos de paz e alegria</span>
+              </h4>
+            </div>
+            <div class="dedication-lines">
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+              <div class="dedication-line"></div>
+            </div>
+            <div class="verso-sign">
+              <span>Um grande abraço,</span>
+              <span class="line"></span>
+            </div>
+          </div>
+
+          <div class="card-front theme-pinheiro">
+            <svg width="68" height="68" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <polygon points="40,14 25,35 55,35" fill="#2D6A4F"/>
+              <polygon points="40,26 20,49 60,49" fill="#FDF8F5" fill-opacity="0.16" stroke="#D4A373" stroke-width="1.5"/>
+              <polygon points="40,38 15,63 65,63" fill="#2D6A4F" stroke="#D4A373" stroke-width="1.5"/>
+              <rect x="36" y="63" width="8" height="8" rx="1.5" fill="#D4A373"/>
+              <path d="M40 5L42.2 10.6L48.2 11L43.6 14.8L45 20.6L40 17.4L35 20.6L36.4 14.8L31.8 11L37.8 10.6L40 5Z" fill="#D4A373"/>
+              <circle cx="33" cy="43" r="2.6" fill="#D4A373"/>
+              <circle cx="47" cy="46" r="2.6" fill="#AE2012"/>
+              <circle cx="38" cy="56" r="2.6" fill="#FDF8F5"/>
+              <circle cx="50" cy="58" r="2.6" fill="#D4A373"/>
+            </svg>
+            <h3>Feliz Natal!</h3>
+            <p>Que nunca falte amor, saúde e mesa cheia.</p>
+            <span class="mini-ornament">★ Com Gratidão ★</span>
+          </div>
+        </article>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>Montando o meu Natal • Pack de Impressão Caseira</span>
+        <span>✂️ Recorte na linha pontilhada e dobre na vertical</span>
+      </footer>
+    </section>
+
+  </main>
+
+</body>
+</html>
