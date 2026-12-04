@@ -1,10 +1,11 @@
-const CACHE_NAME = 'montando-meu-natal-v1';
+const CACHE_NAME = 'montando-meu-natal-v2';
 
 const SHELL_ASSETS = [
   './',
   './index.html',
   './css/styles.css',
   './js/storage.js',
+  './js/auth-client.js',
   './js/app.js',
   './manifest.json',
   './assets/icon.svg',
@@ -41,6 +42,15 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never intercept or cache API calls, protected pages, or auth routes
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/kit-impressao') ||
+    url.pathname.startsWith('/entrar')
+  ) {
+    return;
+  }
 
   // Network-first with cache fallback so updates arrive immediately while keeping offline resilience
   event.respondWith(

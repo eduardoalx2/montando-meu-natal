@@ -1,0 +1,21 @@
+{
+  "name": "montando-o-meu-natal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc --noEmit",
+    "typecheck": "node scripts/build.mjs --assets-only && tsc --noEmit",
+    "lint": "eslint api lib scripts js/app.js js/entrar.js js/auth-client.js",
+    "dev": "node scripts/build.mjs && tsx scripts/dev-server.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/node": "^22.13.10",
+    "eslint": "^9.22.0",
+    "globals": "^16.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1"
+  }
+}
